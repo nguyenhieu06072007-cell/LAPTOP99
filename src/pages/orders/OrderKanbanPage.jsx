@@ -46,7 +46,7 @@ export default function OrderKanbanPage() {
 
   // Finance summary
   const [finSummary, setFinSummary] = useState(null);
-
+  //lấy ds đơn hàng
   const fetchOrders = useCallback(async () => {
     try {
       setLoading(true);
@@ -75,7 +75,7 @@ export default function OrderKanbanPage() {
   useEffect(() => {
     if (activeMainTab === 'payments') fetchFinanceSummary();
   }, [activeMainTab]);
-
+// làm 
   const moveOrder = async (orderId, newStatus) => {
     try {
       await api.patch(`/orders/${orderId}/status`, { status: newStatus });
@@ -95,7 +95,7 @@ export default function OrderKanbanPage() {
       toast.error(err.message || 'Lỗi cập nhật trạng thái');
     }
   };
-
+// tạo đơn hàng 
   const handleCreateOrder = async (e) => {
     e.preventDefault();
     if (!createForm.customer_name || !createForm.product_name || !createForm.total_amount) {
@@ -120,7 +120,7 @@ export default function OrderKanbanPage() {
       toast.error(err.message || 'Lỗi tạo đơn hàng');
     }
   };
-
+//lọc hàng theo phương 
   const filteredForPayment = orders.filter(o => {
     if (!paymentFilter) return true;
     return (o.payment_method || '').toLowerCase().includes(paymentFilter.toLowerCase());
@@ -164,7 +164,7 @@ export default function OrderKanbanPage() {
         </div>
       </div>
 
-      {/* Tabs */}
+      {/* bảng  */}
       <div className="flex border-b border-gray-200 bg-white rounded-xl shadow-2xs overflow-hidden px-2">
         <button
           onClick={() => setActiveMainTab('kanban')}
@@ -190,7 +190,7 @@ export default function OrderKanbanPage() {
       {/* TAB 1: KANBAN */}
       {activeMainTab === 'kanban' && (
         <>
-          {/* Search */}
+          {/* tìm kiếm */}
           <div className="bg-white p-2.5 rounded-xl border border-gray-200 shadow-2xs">
             <div className="relative">
               <HiOutlineMagnifyingGlass className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
@@ -203,7 +203,7 @@ export default function OrderKanbanPage() {
               />
             </div>
           </div>
-
+//chuyển trạng thái đơn
           <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
             {COLUMNS.map((col) => {
               const colOrders = orders.filter(o => o.status === col.id);
@@ -309,7 +309,7 @@ export default function OrderKanbanPage() {
               </div>
               <div className="text-[10px] text-gray-400 mt-0.5">Đơn vị vận chuyển đang giữ</div>
             </div>
-
+//đối soát thanh 
             <div className="bg-white p-3.5 rounded-xl border border-gray-200 shadow-2xs">
               <div className="text-gray-500 font-medium">Phí cổng thanh toán</div>
               <div className="text-lg font-black text-rose-600 mt-1">
@@ -440,7 +440,7 @@ export default function OrderKanbanPage() {
         </div>
       )}
 
-      {/* Modal Tạo đơn hàng */}
+      {/* Modal Tạo đơn hàng  */}
       {isCreateOpen && (
         <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4 backdrop-blur-xs">
           <div className="bg-white rounded-2xl shadow-2xl w-full max-w-xl max-h-[90vh] overflow-hidden flex flex-col border border-gray-200">
