@@ -48,7 +48,7 @@ export default function FeedbackReportsPage() {
   // 'revenue' | 'orders' | 'products' | 'inventory' | 'customers' | 'warranty' | 'marketing' | 'staff' | 'finance'
   const [activeTab, setActiveTab] = useState('revenue');
 
-  // Bộ lọc toàn cục
+  // Bộ lọc báo 
   const [timeRange, setTimeRange] = useState('30d');
   const [selectedBranch, setSelectedBranch] = useState('all');
   const [selectedCategory, setSelectedCategory] = useState('all');
@@ -123,7 +123,7 @@ export default function FeedbackReportsPage() {
       setReviewsLoading(false);
     }
   }, [activeTab, starFilter, searchCustomer]);
-
+//tự động tải báo 
   useEffect(() => {
     fetchBiReports();
   }, [fetchBiReports]);
@@ -530,7 +530,8 @@ export default function FeedbackReportsPage() {
       {/* ============================================================== */}
       {/* TAB 1: BÁO CÁO DOANH THU & LỢI NHUẬN GỘP                       */}
       {/* ============================================================== */}
-      {activeTab === 'revenue' && (
+      //biểu đồ báo 
+{activeTab === 'revenue' && (
         <div className="space-y-4">
           {/* KPI Cards */}
           <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
