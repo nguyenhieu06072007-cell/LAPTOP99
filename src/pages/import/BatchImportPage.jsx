@@ -143,7 +143,7 @@ export default function BatchImportPage() {
     notes: 'Lô hàng nguyên seal nhập chính hãng có CO/CQ',
   });
 
-  // Tab 2: Batch Import via Excel + ZIP
+  // Tab 2: chọn  Excel + ZIP
   const [excelFile, setExcelFile] = useState(null);
   const [zipFile, setZipFile] = useState(null);
   const [isProcessing, setIsProcessing] = useState(false);
@@ -166,7 +166,7 @@ export default function BatchImportPage() {
     { sku: 'ACER-PRED-HELIOS', name: 'Acer Predator Helios 16 PH16-71', cost: 35000000, price: 42990000, image_file: 'acer-predator-16.jpg', mapped: false },
   ]);
 
-  // Tab 3: Movements History từ API
+  // Tab 3:lịch sử  từ API
   const [movements, setMovements] = useState([]);
   const [loadingMovements, setLoadingMovements] = useState(false);
 
@@ -295,7 +295,7 @@ export default function BatchImportPage() {
       toast.success('Nhập hàng loạt và mapping ảnh thành công!');
     }, 5000);
   };
-
+//giao diện nhập hàng 
   return (
     <div className="space-y-4 text-xs font-sans">
       {/* Header */}
@@ -404,7 +404,7 @@ export default function BatchImportPage() {
               <span>Danh sách Phiếu Nhập Kho Chính Thức ({receipts.length})</span>
               <span className="text-[11px] font-normal text-gray-500">Theo chuẩn kế toán & kho vận</span>
             </div>
-
+//ds phiếu 
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
@@ -480,7 +480,7 @@ export default function BatchImportPage() {
                 <div className="flex items-center space-x-2">
                   <span className="w-6 h-6 rounded-full bg-blue-100 text-blue-700 font-bold flex items-center justify-center text-xs">
                     1
-                  </span>
+        //chọn           </span>
                   <h3 className="font-bold text-gray-800 text-xs">File Dữ Liệu Sản Phẩm (Excel / CSV)</h3>
                 </div>
                 <span className="text-[10px] bg-emerald-50 text-emerald-700 border border-emerald-200 px-1.5 py-0.5 rounded font-bold">
@@ -627,7 +627,7 @@ export default function BatchImportPage() {
               </div>
               <span className="text-[11px] font-bold text-emerald-600">4/5 Dòng sẵn sàng khớp ảnh</span>
             </div>
-
+//bảng xem trc dữ 
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
@@ -679,7 +679,7 @@ export default function BatchImportPage() {
                   Hệ thống xử lý ngầm qua Background Queue, không làm gián đoạn các thao tác khác của bạn.
                 </div>
               </div>
-
+//kết quả nhập hàng 
               <button
                 onClick={handleStartImport}
                 disabled={isProcessing}
@@ -754,7 +754,7 @@ export default function BatchImportPage() {
             <div className="p-8 flex justify-center">
               <LoadingSpinner text="Đang tải lịch sử nhập kho..." />
             </div>
-          ) : (
+          ) : (  // lịch sử 
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
@@ -811,7 +811,7 @@ export default function BatchImportPage() {
         <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4 backdrop-blur-xs">
           <div className="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-hidden flex flex-col border border-gray-200">
             <div className="p-4 border-b bg-gray-50 flex items-center justify-between">
-              <div>
+              <div>  //form tạo phiếu 
                 <h3 className="text-base font-bold text-gray-900 flex items-center gap-2">
                   <HiOutlineArchiveBoxArrowDown className="w-5 h-5 text-blue-600" />
                   <span>Tạo Phiếu Nhập Hàng Từ Hãng & Kiểm Đếm S/N</span>
@@ -970,7 +970,7 @@ export default function BatchImportPage() {
         <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4 backdrop-blur-xs">
           <div className="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-hidden flex flex-col border border-gray-200">
             <div className="p-4 border-b bg-gray-50 flex justify-between items-center">
-              <div>
+              <div>  //chi tiết phiếu nhập
                 <h3 className="text-base font-bold text-gray-900">
                   Phiếu Nhập Hàng: {selectedReceiptDetail.id}
                 </h3>
