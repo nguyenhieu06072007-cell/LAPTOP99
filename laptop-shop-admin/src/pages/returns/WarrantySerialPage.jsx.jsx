@@ -77,7 +77,7 @@ export default function ReturnsManagementPage() {
     }
     return true;
   });
-
+//làm mới 
   if (loading) return <LoadingSpinner fullPage text="Đang tải yêu cầu đổi trả (RMA) thực tế..." />;
 
   return (
@@ -229,7 +229,7 @@ export default function ReturnsManagementPage() {
           )}
         </div>
 
-        {/* Right Detail Panel */}
+        {/* chi tiết phiếu */}
         <div className="lg:col-span-4 bg-white rounded-lg border border-gray-200 shadow-2xs p-4">
           {selectedReturn ? (
             <div className="space-y-3">
