@@ -81,7 +81,7 @@ export default function TradeInPage() {
   };
 
   if (loading) return <LoadingSpinner fullPage text="Đang tải yêu cầu Thu cũ đổi mới từ khách hàng..." />;
-
+//tiêu đề
   return (
     <div className="space-y-4 text-xs pb-12">
       <div className="bg-white p-4 rounded-lg border border-gray-200 shadow-2xs flex flex-wrap justify-between items-center gap-3">
@@ -106,7 +106,7 @@ export default function TradeInPage() {
           <span>Làm mới</span>
         </button>
       </div>
-
+//chọn dòng máy cần 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
         {/* Left Column: Calculator */}
         <div className="lg:col-span-5 space-y-4">
@@ -132,7 +132,7 @@ export default function TradeInPage() {
                   </button>
                 ))}
               </div>
-
+//chọn ngoại giao
               <select
                 value={calcModel}
                 onChange={(e) => setCalcModel(e.target.value)}
@@ -164,7 +164,7 @@ export default function TradeInPage() {
                   </div>
                 ))}
               </div>
-
+//chọn pin,mh,phụ kiện 
               <div className="space-y-1.5 pt-1 text-[11px]">
                 <label className="flex items-center space-x-2 cursor-pointer">
                   <input type="checkbox" checked={batteryHealthy} onChange={(e) => setBatteryHealthy(e.target.checked)} />
@@ -203,7 +203,7 @@ export default function TradeInPage() {
           <div className="p-3.5 border-b border-gray-200 bg-gray-50/70 flex items-center justify-between font-bold text-gray-800">
             <span>Danh sách yêu cầu Thu cũ đổi mới từ khách hàng ({contracts.length})</span>
           </div>
-
+//hiển thị giá 
           {contracts.length === 0 ? (
             <div className="p-12 text-center text-gray-400">
               Chưa có yêu cầu thu cũ đổi mới nào từ khách hàng.
@@ -214,7 +214,8 @@ export default function TradeInPage() {
                 <div key={c.id} className="p-4 hover:bg-gray-50 transition space-y-2">
                   <div className="flex justify-between items-start">
                     <div>
-                      <span className="font-mono font-bold text-indigo-600">{c.code}</span>
+                 //ds yêu cầu từ khách      
+<span className="font-mono font-bold text-indigo-600">{c.code}</span>
                       <h4 className="font-bold text-gray-900 text-sm">
                         {c.brand} {c.model} ({c.year}) · RAM {c.ram}GB
                       </h4>
@@ -243,7 +244,7 @@ export default function TradeInPage() {
                         </span>
                       )}
                     </div>
-
+//duyệt định 
                     {c.status !== 'Đã định giá' && (
                       <button
                         onClick={() => handleApproveTradeIn(c)}
