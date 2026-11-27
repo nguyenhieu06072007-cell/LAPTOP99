@@ -35,7 +35,7 @@ export default function WarrantySerialPage() {
   useEffect(() => {
     fetchSerials();
   }, []);
-
+//tìm kiếm
   const handleSearch = (e) => {
     e.preventDefault();
     const q = searchSerial.trim().toLowerCase();
@@ -83,7 +83,7 @@ export default function WarrantySerialPage() {
         </button>
       </div>
 
-      {/* Search Serial bar */}
+      {/* tìm  */}
       <div className="bg-white p-4 rounded-lg border border-gray-200 shadow-2xs">
         <form onSubmit={handleSearch} className="flex gap-2 max-w-xl">
           <div className="relative flex-1">
