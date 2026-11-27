@@ -164,7 +164,7 @@ export default function BannerManagementPage() {
   const [isDragOverFile, setIsDragOverFile] = useState(false);
   const [fitMode, setFitMode] = useState('cover'); // 'cover' | 'contain'
   const [zoomLevel, setZoomLevel] = useState(100); // 100 to 150
-
+//9 điểm căn nhanh
   const parsePosition = (posStr) => {
     if (!posStr) return { x: 50, y: 50 };
     const str = String(posStr).trim().toLowerCase();
@@ -188,7 +188,7 @@ export default function BannerManagementPage() {
     }
     return { x: 50, y: 50 };
   };
-
+//xử lí kéo 
   const handleMouseDown = (e) => {
     if (!form.image_url) return;
     if (e.target.closest('button') || e.target.closest('a') || e.target.closest('input')) return;
@@ -253,7 +253,7 @@ export default function BannerManagementPage() {
       image_position: `${x}% ${y}%`,
     }));
   };
-
+//tải 
   const loadData = async () => {
     setLoading(true);
     try {
@@ -317,7 +317,7 @@ export default function BannerManagementPage() {
       overlay_style: b.overlay_style || 'gradient_dark',
     });
   };
-
+//tạo banner 
   const handleCreateNew = (forcedPosition) => {
     setEditingId('NEW');
     const pos = forcedPosition && forcedPosition !== 'all' ? forcedPosition : activeTab !== 'all' ? activeTab : 'hero';
@@ -371,7 +371,7 @@ export default function BannerManagementPage() {
       sort_order: (banners?.filter((b) => b.position === pos)?.length || 0) + 1,
     });
   };
-
+//chọn sp cho banner 
   const handleProductPick = (pid) => {
     const p = products.find((x) => String(x.id) === String(pid));
     if (!p) {
@@ -453,7 +453,7 @@ export default function BannerManagementPage() {
     const updated = current.filter((_, i) => i !== idx);
     setForm({ ...form, perks_json: JSON.stringify(updated) });
   };
-
+//lưu banner 
   const handleSave = async (e) => {
     e.preventDefault();
     if (!form.title.trim()) {
@@ -479,7 +479,7 @@ export default function BannerManagementPage() {
       setSaving(false);
     }
   };
-
+//bật tắt banner 
   const handleToggle = async (b) => {
     try {
       await api.patch(`/banners/${b.id}/status`, { is_active: !b.is_active });
@@ -492,7 +492,7 @@ export default function BannerManagementPage() {
       toast.error(err.message || 'Lỗi thay đổi trạng thái');
     }
   };
-
+//xóa banner 
   const handleDelete = async (b) => {
     if (!window.confirm(`Bạn có chắc muốn xóa banner "${b.title}"?`)) return;
     try {
@@ -513,7 +513,7 @@ export default function BannerManagementPage() {
       b.badge_text?.toLowerCase().includes(search.toLowerCase());
     return matchTab && matchSearch;
   });
-
+//mục lục và tiêu đề 
   return (
     <div className="space-y-6">
       {/* Top Banner Header */}
